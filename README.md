@@ -74,6 +74,10 @@ skill/captions/assets/remotion-template/      the Remotion project each job star
 
 ## Good to know
 
+- English only for now.
+- The 3D Viral Text and Real Estate styles are for vertical (9:16) video. The auto styles work on any shape.
+- Each job folder uses a few hundred MB; delete old ones when you are done.
+
 - Everything runs on your computer. Your video is never uploaded.
 - Change the brand colour of the Active Word Box in `src/auto.tsx` (`BOX_COLOR`).
 - If Whisper mishears a word, tell Claude the right spelling. It fixes the transcript before rendering.

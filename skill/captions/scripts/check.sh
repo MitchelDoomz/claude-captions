@@ -12,6 +12,7 @@ for s in $STYLES; do
     npx remotion still src/index.tsx "$s" "out/s_${s}_${fr}.png" --frame="$fr" --log=error >/dev/null
     ins+=(-i "out/s_${s}_${fr}.png")
   done
-  ffmpeg -y -loglevel error "${ins[@]}" -filter_complex "hstack=$#,scale=$(( 450 * $# )):-1" "out/check_${s}.png"
+  if [ "$#" -gt 1 ]; then stack="hstack=$#,"; else stack=""; fi
+  ffmpeg -y -loglevel error "${ins[@]}" -filter_complex "${stack}scale=$(( 450 * $# )):-1" -frames:v 1 "out/check_${s}.png"
   echo "$WD/out/check_${s}.png"
 done

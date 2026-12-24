@@ -31,12 +31,12 @@ const Word: React.FC<{ token: Token; activeUntil: number; variant: Variant; page
       <span style={{ display: "inline-block", position: "relative", margin: "0 10px", transform: `scale(${scale})`, opacity }}>
         <span style={{ position: "absolute", inset: "-4px -16px", borderRadius: 16, background: BOX_COLOR, opacity: active ? 1 : 0,
           transform: `scale(${active ? interpolate(b, [0, 1], [0.7, 1]) : 1})`, boxShadow: "0 8px 24px rgba(0,0,0,.45)" }} />
-        <span style={{ position: "relative", color: "#fff", ...(active ? { textShadow: "0 2px 6px rgba(0,0,0,.35)" } : STROKE) }}>{token.text}</span>
+        <span style={{ position: "relative", color: "#fff", ...(active ? { textShadow: "0 2px 6px rgba(0,0,0,.35)" } : STROKE) }}>{token.text.replace(/[.,]$/, "")}</span>
       </span>
     );
   }
   const color = variant === "single" ? (emph ? EMPH_COLOR : "#fff") : active ? EMPH_COLOR : "#fff";
-  return <span style={{ display: "inline-block", margin: "0 10px", transform: `scale(${scale})`, opacity, color, ...STROKE }}>{token.text}</span>;
+  return <span style={{ display: "inline-block", margin: "0 10px", transform: `scale(${scale})`, opacity, color, ...STROKE }}>{token.text.replace(/[.,]$/, "")}</span>;
 };
 
 export const AutoCaptions: React.FC<{ variant: Variant; emphasis?: string[] }> = ({ variant, emphasis = [] }) => {
@@ -81,7 +81,7 @@ export const SlideUp: React.FC = () => {
           <div key={k} style={{ position: "absolute", left: 0, right: 0, top: yAt(p.startMs), transform: "translateY(-50%)", display: "flex",
             justifyContent: "center", alignItems: "flex-end", gap: size * 0.26, whiteSpace: "nowrap", fontFamily: INTER, fontWeight: 700,
             fontSize: size, color: "#fff", letterSpacing: "-0.035em", textShadow: "0 3px 16px rgba(0,0,0,.55)" }}>
-            {p.idx.map((i) => <span key={i} style={{ display: "inline-block", ...slideUp(now, S(i), 600) }}>{T[i].text}</span>)}
+            {p.idx.map((i) => <span key={i} style={{ display: "inline-block", ...slideUp(now, S(i), 600) }}>{T[i].text.replace(/[.,]$/, "")}</span>)}
           </div>
         );
       })}

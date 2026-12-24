@@ -54,8 +54,11 @@ def main():
     tmp = os.path.join(wd, ".whisper"); os.makedirs(tmp, exist_ok=True)
     wav = os.path.join(tmp, "a.wav")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", clip, "-vn", "-ac", "1", "-ar", "16000", wav])
-    run(["whisper", wav, "--model", a.model, "--language", "en", "--word_timestamps", "True",
-         "--output_format", "json", "--output_dir", tmp])
+    print("first run downloads the speech model (about 460 MB); progress shows below", flush=True)
+    # not captured, so the download progress and any error are visible
+    if subprocess.run(["whisper", wav, "--model", a.model, "--language", "en", "--word_timestamps", "True",
+                       "--output_format", "json", "--output_dir", tmp], stdout=subprocess.DEVNULL).returncode:
+        sys.exit("Whisper failed. If the error says CERTIFICATE_VERIFY_FAILED, see INSTALL.md, 'If something fails'.")
     data = json.load(open(os.path.join(tmp, "a.json")))
     tokens = [{"text": wd_["word"].strip(), "startMs": round(wd_["start"] * 1000), "endMs": round(min(wd_["end"], dur) * 1000)}
               for seg in data["segments"] for wd_ in seg.get("words", []) if wd_["start"] < dur and wd_["word"].strip()]
@@ -70,7 +73,7 @@ def main():
         if ms - last > 300:  # merge double-detections
             cuts.append(ms)
         last = ms
-    default_y = round(h * 0.62)
+    default_y = round(h * 0.75)
     bounds = [0] + cuts + [round(dur * 1000)]
     zones = [{"from": bounds[k], "to": bounds[k + 1], "y": default_y, "note": "CHECK FRAMES, then set y"} for k in range(len(bounds) - 1)]
     layout = {"fps": fps, "width": w, "height": h, "durationInFrames": int(dur * fps), "cuts": cuts, "zones": zones, "defaultY": default_y}

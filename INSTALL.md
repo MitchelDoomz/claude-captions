@@ -14,6 +14,8 @@
 git clone https://github.com/MitchelDoomz/claude-captions.git ~/claude-captions
 ```
 
+Already there from before? Run `git -C ~/claude-captions pull` instead.
+
 No git? Download and unzip `https://github.com/MitchelDoomz/claude-captions/archive/refs/heads/main.zip`.
 
 ## 3. Check and install the tools
@@ -23,9 +25,14 @@ No git? Download and unzip `https://github.com/MitchelDoomz/claude-captions/arch
 | Python 3.9+ | `python3 --version` | python.org |
 | Node.js 18+ | `node --version` | Mac `brew install node` · Windows `winget install OpenJS.NodeJS.LTS` · nodejs.org |
 | ffmpeg + ffprobe | `ffmpeg -version` | Mac `brew install ffmpeg` · Windows `winget install ffmpeg` · Linux `sudo apt install ffmpeg` |
-| Whisper | `whisper --help` | `python3 -m pip install -U openai-whisper` |
+| Whisper | `whisper --help` | Mac with Homebrew `brew install openai-whisper` · otherwise `python3 -m pip install -U openai-whisper` |
 
 Install only what's missing, and only with the user's OK. Tell them the first transcription downloads a speech model (about 460 MB). The Real Estate style also uses `npx hyperframes remove-background`, which installs itself on first use.
+
+**If something fails**
+
+- `CERTIFICATE_VERIFY_FAILED` on the first transcription (common with python.org Python on Mac): run "Install Certificates.command" from the Applications > Python folder. Still failing: `python3 -m pip install certifi`, then `export SSL_CERT_FILE=$(python3 -m certifi)` and retry.
+- `externally-managed-environment` from pip: use `brew install openai-whisper`.
 
 ## 4. Install the skill
 

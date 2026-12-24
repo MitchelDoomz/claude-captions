@@ -17,7 +17,10 @@ export const L = layoutJson as Layout;
 export const END_MS = (L.durationInFrames / L.fps) * 1000;
 
 export const W = (i: number) => T[i].text.replace(/[.,!?]$/, "");
-export const S = (i: number) => T[i].startMs;
+export const S = (i: number) => {
+  if (!T[i]) throw new Error(`src/pages.ts points at word ${i} but this clip has ${T.length} words. Rewrite pages.ts for this video (see scripts/words.py).`);
+  return T[i].startMs;
+};
 export const yAt = (ms: number) => (L.zones.find((z) => ms >= z.from && ms < z.to)?.y ?? L.defaultY);
 
 export type Page = { startMs: number; endMs: number; idx: number[] };

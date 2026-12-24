@@ -21,7 +21,9 @@ python3 $S/words.py <workdir>                        # word indices + cut marker
 $S/cutout.sh <workdir>                               # ONLY for real-estate (or any behind-speaker style); run in the background
 ```
 
-Then **look at the clip**: render a contact sheet (`ffmpeg -i <workdir>/public/clip.mp4 -vf "fps=1.5,scale=180:-1,tile=15x1" sheet.png`) and read it. For every layout segment (`layout.json` zones, split at detected cuts) set `y` to a clear band: clear of the face, of on-screen graphics or text baked into the edit, and of the bottom ~280px (platform UI). On full-frame talking heads that is about 62% down (over the shirt); on split screens use the gap between panels. Edit `src/layout.json`.
+**3D Viral Text and Real Estate are laid out for vertical (1080x1920) video only.** For landscape or square clips, offer the auto styles.
+
+Then **look at the clip**: render a contact sheet (`ffmpeg -i <workdir>/public/clip.mp4 -vf "fps=1.5,scale=180:-1,tile=15x1" -frames:v 1 sheet.png`; for longer videos raise the second tile number) and read it. For every layout segment (`layout.json` zones, split at detected cuts) set `y` to a clear band: clear of the face, of on-screen graphics or text baked into the edit, and of the bottom ~280px (platform UI). On full-frame talking heads that is about 62% down (over the shirt); on split screens use the gap between panels. Edit `src/layout.json`.
 
 For **directed** styles (viral-3d, real-estate, apple…) rewrite `src/pages.ts` for this clip. The file holds a worked example; follow its pattern: one stack/page per phrase, never across a cut, power words chosen from meaning, alternating tilt, nothing over the face.
 
